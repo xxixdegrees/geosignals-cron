@@ -5,7 +5,7 @@ on:
     - cron: '23 21 * * *'   # every day 21:23 UTC (06:23 JST)
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/update-wave.yml']   # runs once right after this file changes (2026-12-10: purple line with the blue sharp-fall input)
+    paths: ['.github/workflows/update-wave.yml']   # runs once right after this file changes (2026-12-15 update)
 
 permissions:
   contents: read
@@ -86,6 +86,8 @@ jobs:
           for f in basef_0.jsonl basef_1.jsonl hexD_0.jsonl hexD_1.jsonl hexDf_0.jsonl hexDf_1.jsonl rankS7.json; do gzip -c -6 "$f" > "state/$f.gz"; done
           cp gsrw/fitdaily.pkl state/fitdaily.pkl
           gzip -c -6 pday.pkl > state/pday.pkl.gz   # purple line: the area model's chance for every day (only new days are trained each run)
+          gzip -c -6 pnew.pkl > state/pnew.pkl.gz
+          gzip -c -6 kp.txt > state/kp.txt.gz
           rm -f state/ml_models.pkl.gz   # the yearly models are no longer used (2026-12-09)
           echo '{"git":{"deploymentEnabled":false}}' > state/vercel.json   # the state branch is not a site: no Vercel deployment
           cd state
