@@ -5,7 +5,7 @@ on:
     - cron: '23 21 * * *'   # every day 21:23 UTC (06:23 JST)
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/update-wave.yml']   # runs once right after this file changes (2026-12-15 update)
+    paths: ['.github/workflows/update-wave.yml']   # runs once right after this file changes (2026-12-18 update)
 
 permissions:
   contents: read
